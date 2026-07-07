@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gladlight & Delmore Courses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Navbar Color */
+        .custom-navbar-blue { background-color: #0b3d91; }
+        
+        /* Hover Animation for Info Text */
+        .machine-card:hover .info { max-height: 200px; opacity: 1; margin-top: 1rem; }
+        .info { 
+            transition: all 0.5s ease-in-out; 
+            max-height: 0; 
+            opacity: 0; 
+            overflow: hidden; 
+        }
+        
+        /* Smooth scale effect on hover */
+        .machine-card { transition: transform 0.3s ease; }
+        .machine-card:hover { transform: translateY(-5px); }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <nav class="custom-navbar-blue shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a class="text-xl font-bold text-white tracking-wider" href="#">GLADLIGHT & DELMORE</a>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-blue-700 transition">Home</a>
+                        <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-blue-700 transition">Login</a>
+                        <a href="contact.html" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-blue-700 transition">Contact Us</a>
+                        <a href="about.html" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-blue-700 transition">About Us</a>
+                        <a href="courses.html" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-blue-700 transition">Courses</a>
+                    </div>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-white hover:bg-blue-700 focus:outline-none">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0b3d91] border-t border-blue-800">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-700">Home</a>
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-700">Login</a>
+                <a href="contact.html" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-700">Contact Us</a>
+                <a href="about.html" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-700">About Us</a>
+                <a href="courses.html" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-700">Courses</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="max-w-7xl mx-auto p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div class="machine-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl">
+            <img src="ex.webp" class="w-full h-56 object-cover" />
+            <div class="p-5">
+                <h2 class="text-xl font-bold text-gray-800">Excavator Training $150</h2>
+                <a href="https://wa.me/263789812001?text=I%20want%20to%20train%20excavator" target="_blank">
+                    <button class="mt-4 px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 w-full transition">Train Now</button>
+                </a>
+                <div class="info text-sm text-gray-600">
+                    Master heavy digging, trenching, and site preparation. Our course covers safety checks, bucket control, and advanced maneuvering techniques.
+                </div>
+            </div>
+        </div>
+
+        <div class="machine-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl">
+            <img src="frontendloader.jpg" class="w-full h-56 object-cover" />
+            <div class="p-5">
+                <h2 class="text-xl font-bold text-gray-800">Front-End Loader $150</h2>
+                <a href="https://wa.me/263789812001?text=I%20want%20to%20train%20front-end%20loader" target="_blank">
+                    <button class="mt-4 px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 w-full transition">Train Now</button>
+                </a>
+                <div class="info text-sm text-gray-600">
+                    Learn efficient material handling, stockpiling, and truck loading. Focus on machine stability and optimal cycle times.
+                </div>
+            </div>
+        </div>
+
+        <div class="machine-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl">
+            <img src="backhoe.jpeg" class="w-full h-56 object-cover" />
+            <div class="p-5">
+                <h2 class="text-xl font-bold text-gray-800">Backhoe Training $150</h2>
+                <a href="https://wa.me/263789812001?text=I%20want%20to%20train%20backhoe" target="_blank">
+                    <button class="mt-4 px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 w-full transition">Train Now</button>
+                </a>
+                <div class="info text-sm text-gray-600">
+                    A versatile one-week course covering both front-loader operations and rear-excavator digging for multi-purpose site utility.
+                </div>
+            </div>
+        </div>
+
+        <div class="machine-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl">
+            <img src="grader1.webp" class="w-full h-56 object-cover" />
+            <div class="p-5">
+                <h2 class="text-xl font-bold text-gray-800">Grader Training $200</h2>
+                <a href="https://wa.me/263789812001?text=I%20want%20to%20train%20Grader" target="_blank">
+                    <button class="mt-4 px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 w-full transition">Train Now</button>
+                </a>
+                <div class="info text-sm text-gray-600">
+                    Become an expert in precision leveling, road shaping, and slope control. Essential for road construction and large-scale grading.
+                </div>
+            </div>
+        </div>
+
+        <div class="machine-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl">
+            <img src="bulldozer.jpg" class="w-full h-56 object-cover" />
+            <div class="p-5">
+                <h2 class="text-xl font-bold text-gray-800">Bulldozer $200</h2>
+                <a href="https://wa.me/263789812001?text=I%20want%20to%20train%20bulldozer" target="_blank">
+                    <button class="mt-4 px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 w-full transition">Train Now</button>
+                </a>
+                <div class="info text-sm text-gray-600">
+                    Learn powerful earthmoving techniques, land clearing, and blade manipulation for pushing massive amounts of soil or debris.
+                </div>
+            </div>
+        </div>
+
+        <div class="machine-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl">
+            <img src="tipper-truck.webp" class="w-full h-56 object-cover" />
+            <div class="p-5">
+                <h2 class="text-xl font-bold text-gray-800">Tipper-Truck (HOWO) $200</h2>
+                <a href="https://wa.me/263789812001?text=I%20want%20to%20train%20Tipper-Truck" target="_blank">
+                    <button class="mt-4 px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 w-full transition">Train Now</button>
+                </a>
+                <div class="info text-sm text-gray-600">
+                    Master the operation of heavy-duty HOWO tipper trucks, focusing on safe hauling, reversing in tight spots, and tipping mechanics.
+                </div>
+            </div>
+        </div>
+
+        <div class="machine-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl">
+            <img src="mobileCrane.jfif" class="w-full h-56 object-cover" />
+            <div class="p-5">
+                <h2 class="text-xl font-bold text-gray-800">Mobile Crane $300</h2>
+                <a href="https://wa.me/263789812001?text=I%20want%20to%20train%20Mobile%20Crane" target="_blank">
+                    <button class="mt-4 px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 w-full transition">Train Now</button>
+                </a>
+                <div class="info text-sm text-gray-600">
+                    Learn high-precision lifting, load chart reading, and rigging safety. Specialized for complex construction and industrial lifting.
+                </div>
+            </div>
+        </div>
+
+        <div class="machine-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl">
+            <img src="dump-truck.png" class="w-full h-56 object-cover" />
+            <div class="p-5">
+                <h2 class="text-xl font-bold text-gray-800">Dump Truck $200</h2>
+                <a href="https://wa.me/263789812001?text=I%20want%20to%20train%20dump%20truck" target="_blank">
+                    <button class="mt-4 px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 w-full transition">Train Now</button>
+                </a>
+                <div class="info text-sm text-gray-600">
+                    Training on articulated or rigid dump trucks. Learn to navigate rugged mining and construction terrains while hauling maximum payloads.
+                </div>
+            </div>
+        </div>
+
+        <div class="machine-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl">
+            <img src="series-roller.jpeg" class="w-full h-56 object-cover" />
+            <div class="p-5">
+                <h2 class="text-xl font-bold text-gray-800">Series-Roller $170</h2>
+                <a href="https://wa.me/263789812001?text=I%20want%20to%20train%20series-roller" target="_blank">
+                    <button class="mt-4 px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 w-full transition">Train Now</button>
+                </a>
+                <div class="info text-sm text-gray-600">
+                    Master compaction techniques for soil and asphalt. Learn about vibration controls to ensure a perfectly solid and smooth road base.
+                </div>
+            </div>
+        </div>
+
+        <div class="machine-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl">
+            <img src="forklift.jpg" class="w-full h-56 object-cover" />
+            <div class="p-5">
+                <h2 class="text-xl font-bold text-gray-800">Forklift $110</h2>
+                <a href="https://wa.me/263789812001?text=I%20want%20to%20train%20forklift" target="_blank">
+                    <button class="mt-4 px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 w-full transition">Train Now</button>
+                </a>
+                <div class="info text-sm text-gray-600">
+                    Essential for warehouse and logistics. Learn load balancing, pallet stacking, and safe operation in narrow industrial spaces.
+                </div>
+            </div>
+        </div>
+
+        <div class="machine-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl">
+            <img src="drill.rig.jpg" class="w-full h-56 object-cover" />
+            <div class="p-5">
+                <h2 class="text-xl font-bold text-gray-800">Drill Rig $500</h2>
+                <a href="https://wa.me/263789812001?text=I%20want%20to%20train%20drill%20rig" target="_blank">
+                    <button class="mt-4 px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 w-full transition">Train Now</button>
+                </a>
+                <div class="info text-sm text-gray-600">
+                    Specialized training in borehole drilling and site investigation. Covers rig setup, safety protocols, and geological drilling basics.
+                </div>
+            </div>
+        </div>
+
+        <div class="machine-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl">
+            <img src="tall crane.webp" class="w-full h-56 object-cover" />
+            <div class="p-5">
+                <h2 class="text-xl font-bold text-gray-800">Tower Crane $450</h2>
+                <a href="https://wa.me/263789812001?text=I%20want%20to%20train%20tower%20crane" target="_blank">
+                    <button class="mt-4 px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 w-full transition">Train Now</button>
+                </a>
+                <div class="info text-sm text-gray-600">
+                    Designed for high-rise construction. Learn high-altitude load management, signaling, and safe operation of vertical lifting equipment.
+                </div>
+            </div>
+        </div>
+
+        <div class="machine-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl">
+            <img src="telehandler-jcb-540-140.jpg" class="w-full h-56 object-cover" />
+            <div class="p-5">
+                <h2 class="text-xl font-bold text-gray-800">Telehandler $150</h2>
+                <a href="https://wa.me/263789812001?text=I%20want%20to%20train%20telehandler" target="_blank">
+                    <button class="mt-4 px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 w-full transition">Train Now</button>
+                </a>
+                <div class="info text-sm text-gray-600">
+                    Learn to combine the versatility of a forklift and the reach of a crane. Ideal for placing heavy loads at significant heights.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#0b3d91] text-white p-6 text-center mt-10">
+        <p class="font-bold">Gladlight & Delmore  (Private) Limited</p>
+        <p class="text-sm opacity-75">© 2025 All Rights Reserved</p>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>

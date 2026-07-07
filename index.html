@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zimbabwe's top-rated training for Excavators, Bulldozers, TLBs, Graders, Front End Loaders, and Mobile Cranes. Get certified at Gladlight & Delmore Earthmoving Training.">
+    <meta name="keywords" content="Excavator training Harare, Bulldozer course Zimbabwe, TLB operator certificate, Grader operator training, Front End Loader course, Dump Truck training, Forklift certification Zimbabwe, Tipper Truck training, 7-day machine training, Delmore earthmoving machines">
+
+    <meta property="og:title" content="Gladlight & Delmore | Professional Machine Operator Training">
+    <meta property="og:description" content="Train on Excavators, Dozers, TLBs, and more. International certification in 1 week. Free food & stay for out-of-town students.">
+    <title>GLADLIGHT & DELMORE EARTHMOVING MACHINES TRAINING SCHOOL</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- Firebase SDKs (v10+) Compat layer -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+
+<body class="bg-cover bg-center bg-no-repeat bg-fixed min-h-screen text-white select-none" style="background-image: linear-gradient(rgba(11, 61, 145, 0.45), rgba(0, 0, 0, 0.75)), url('backgroundimg.png');">
+
+    <!-- ========================================== -->
+    <!-- WELCOME / SIGN IN SCREEN (Auth Guard Overlay) -->
+    <!-- ========================================== -->
+    <div id="auth-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-lg transition-all duration-500 overflow-y-auto">
+        <div class="bg-white/10 border border-white/20 p-6 sm:p-8 rounded-2xl shadow-2xl max-w-md w-full text-center backdrop-blur-md my-8">
+            <img src="company.logo.jpeg" class="w-24 h-24 rounded-full shadow-lg mx-auto mb-4 border-4 border-yellow-500" alt="Delmore Logo">
+            <h1 class="text-2xl sm:text-3xl font-black text-yellow-400 tracking-tight uppercase mb-2">
+                Gladlight & Delmore
+            </h1>
+            <p class="text-sm text-gray-200 mb-6">
+                Sign in to access your training dashboard
+            </p>
+
+            <!-- Option 1: Google Sign-In -->
+            <button onclick="handleGoogleSignIn()" class="w-full p-3 bg-white text-gray-800 font-bold rounded-lg hover:bg-gray-100 transition shadow-lg uppercase tracking-wider text-sm flex items-center justify-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48">
+                    <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
+                    <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
+                    <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
+                    <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
+                </svg>
+                Sign in with Google
+            </button>
+
+            <!-- Divider -->
+            <div class="relative my-4">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-white/20"></div>
+                </div>
+                <div class="relative flex justify-center text-xs">
+                    <span class="px-2 bg-black/50 text-gray-400">or</span>
+                </div>
+            </div>
+
+            <!-- Option 2: Email Only (Magic Link) -->
+            <div class="space-y-4 text-left mb-6">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1">Email Address</label>
+                    <input type="email" id="authEmail" placeholder="yourname@example.com" 
+                        class="w-full p-3 rounded-lg bg-black/40 border border-white/20 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-yellow-500" />
+                </div>
+                
+                <button onclick="handlePasswordlessSignIn()" class="w-full p-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition shadow-lg uppercase tracking-wider text-sm">
+                    📧 Sign in with Email Link
+                </button>
+                <p class="text-xs text-gray-400 text-center -mt-2">
+                    Click the link sent to your email to sign in instantly
+                </p>
+            </div>
+
+            <!-- Divider -->
+            <div class="relative my-4">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-white/20"></div>
+                </div>
+                <div class="relative flex justify-center text-xs">
+                    <span class="px-2 bg-black/50 text-gray-400">or</span>
+                </div>
+            </div>
+
+            <!-- Option 3: Email + Password -->
+            <div class="space-y-4 text-left">
+                <button onclick="togglePasswordSection()" id="showPasswordBtn" class="w-full p-3 bg-yellow-500 text-blue-900 font-extrabold rounded-lg hover:bg-yellow-400 transition shadow-lg uppercase tracking-wider text-sm">
+                    🔑 Sign in with Password
+                </button>
+                
+                <!-- Password Section (Hidden by default) -->
+                <div id="password-section" style="display: none;">
+                    <div class="mt-4">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1">Password</label>
+                        <input type="password" id="authPassword" placeholder="Enter your password" 
+                            class="w-full p-3 rounded-lg bg-black/40 border border-white/20 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-yellow-500" />
+                    </div>
+                    
+                    <button onclick="handleSignIn()" class="w-full p-3 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 transition shadow-lg uppercase tracking-wider text-sm mt-3">
+                        Sign In with Password
+                    </button>
+                    
+                    <div class="flex justify-between text-xs mt-3">
+                        <button onclick="handleSignUp()" class="text-yellow-400 font-semibold hover:underline">
+                            🔐 Create New Account
+                        </button>
+                        <span class="text-gray-400">|</span>
+                        <button onclick="handleForgotPassword()" class="text-blue-300 hover:text-blue-200 hover:underline">
+                            Forgot Password?
+                        </button>
+                        <span class="text-gray-400">|</span>
+                        <button onclick="hidePasswordSection()" class="text-gray-400 hover:text-white">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+                <p id="authError" class="text-xs font-bold text-center mt-2 hidden"></p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- MAIN SITE CONTAINER (Hidden until Auth) -->
+    <!-- ========================================== -->
+    <div id="main-site" class="hidden">
+        
+        <!-- Navigation Bar -->
+        <nav class="shadow-lg bg-[#0b3d91]/90 backdrop-blur-md border-b border-white/10">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <a class="text-xl font-bold text-white tracking-wider" href="index.html">GLADLIGHT & DELMORE</a>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a href="index.html" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-blue-700 transition duration-150">Home</a>
+                            <a href="courses.html" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-blue-700 transition duration-150">Courses</a>
+                            <a href="about.html" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-blue-700 transition duration-150">About Us</a>
+                            <a href="contact.html" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-blue-700 transition duration-150">Contact Us</a>
+                            <button onclick="handleSignOut()" class="px-3 py-2 bg-red-600 rounded-md text-sm font-bold text-white hover:bg-red-700 transition duration-150">Sign Out</button>
+                        </div>
+                    </div>
+                    <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-white hover:text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden bg-[#0b3d91]">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                    <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-700">Home</a>
+                    <a href="courses.html" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-700">Courses</a>
+                    <a href="about.html" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-700">About Us</a>
+                    <a href="contact.html" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-700">Contact Us</a>
+                    <button onclick="handleSignOut()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium bg-red-600 text-white hover:bg-red-700">Sign Out</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Container -->
+        <div class="container mx-auto px-4">
+            
+            <!-- Header Panel -->
+            <div class="main-container mx-auto my-8 p-4 md:p-8 bg-white/10 backdrop-blur-md shadow-2xl rounded-xl border border-white/20">
+                <div class="relative flex flex-col md:flex-row items-center md:items-start mb-6">
+                    <img src="company.logo.jpeg" class="w-16 h-16 rounded-full shadow-md mb-4 md:mb-0 md:mr-4 border-2 border-yellow-500" alt="Delmore Logo"> 
+                    <div class="w-full text-center md:text-left">
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-yellow-400 tracking-tight uppercase">
+                            GLADLIGHT & DELMORE EARTHMOVING MACHINES TRAINING COMPANY
+                        </h1>
+                        <p class="mt-2 text-sm font-bold text-gray-200 flex flex-col sm:flex-row justify-center md:justify-start gap-2 sm:gap-6">
+                            <span>📞 +263719339182</span>
+                            <span>📞 +263789812001</span>
+                            <span>🌐 www.gladlightdelmore.co.zw</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- PAVING YOUR PATH - FULL CONTENT -->
+            <!-- ========================================== -->
+            <div class="main-container mx-auto mb-10">
+                <div class="bg-white/10 backdrop-blur-md p-6 md:p-8 rounded-2xl shadow-xl border border-white/20">
+                    <h2 class="text-3xl font-black text-yellow-400 flex items-center gap-3 mb-2">
+                        <span class="text-4xl">🏗️</span> Paving Your Path
+                    </h2>
+                    <div class="w-24 h-1 bg-yellow-500 rounded-full mb-4"></div>
+
+                    <h3 class="text-xl font-bold text-white mb-3">OUR MISSION: BUILDING EXPERTISE, ONE OPERATOR AT A TIME</h3>
+                    
+                    <p class="text-gray-200 leading-relaxed text-sm mb-6">
+                        At Gladlight & Delmore Earthmoving Machines Training School, our mission is simple: to provide high-quality, affordable, and intensive earthmoving equipment training that transforms motivated individuals into internationally recognized, certified, and job-ready operators.
+                    </p>
+                    
+                    <p class="text-gray-200 leading-relaxed text-sm">
+                        We understand the demand for skilled heavy machinery operators in construction, mining, and logistics. Our focus is on delivering hands-on training that not only meets industry standards but also sets you up for a successful, high-earning career.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- YOUR KEY TO SUCCESS - FULL CONTENT -->
+            <!-- ========================================== -->
+            <div class="main-container mx-auto mb-10">
+                <div class="bg-white/10 backdrop-blur-md p-6 md:p-8 rounded-2xl shadow-xl border border-white/20">
+                    <h2 class="text-3xl font-black text-yellow-400 flex items-center gap-3 mb-2">
+                        <span class="text-4xl">🚀</span> Your Key to Success
+                    </h2>
+                    <div class="w-24 h-1 bg-yellow-500 rounded-full mb-4"></div>
+                    
+                    <p class="text-gray-200 italic text-sm mb-6">
+                        "Choosing a training provider is a critical decision. Here's why Delmore should be your first preference:"
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Value -->
+                        <div class="p-4 rounded-xl bg-black/30 border border-white/10 hover:border-yellow-500/50 transition">
+                            <h4 class="text-yellow-400 font-bold text-lg">💰 Value</h4>
+                            <p class="text-gray-300 text-sm mt-1">Massive Discounts: Get top-tier training without breaking the bank.</p>
+                        </div>
+
+                        <!-- Global -->
+                        <div class="p-4 rounded-xl bg-black/30 border border-white/10 hover:border-yellow-500/50 transition">
+                            <h4 class="text-yellow-400 font-bold text-lg">🌍 Global</h4>
+                            <p class="text-gray-300 text-sm mt-1">Recognized: Accredited certificates that open doors worldwide.</p>
+                        </div>
+
+                        <!-- Fast -->
+                        <div class="p-4 rounded-xl bg-black/30 border border-white/10 hover:border-yellow-500/50 transition">
+                            <h4 class="text-yellow-400 font-bold text-lg">⚡ Fast</h4>
+                            <p class="text-gray-300 text-sm mt-1">One Week: Intensive program to get you job-ready in just 7 days.</p>
+                        </div>
+
+                        <!-- Hands-on -->
+                        <div class="p-4 rounded-xl bg-black/30 border border-white/10 hover:border-yellow-500/50 transition">
+                            <h4 class="text-yellow-400 font-bold text-lg">🛠️ Hands-on</h4>
+                            <p class="text-gray-300 text-sm mt-1">Practical: Spend your time operating machinery, not just reading theory.</p>
+                        </div>
+
+                        <!-- Support -->
+                        <div class="p-4 rounded-xl bg-black/30 border border-white/10 hover:border-yellow-500/50 transition">
+                            <h4 class="text-yellow-400 font-bold text-lg">🎯 Support</h4>
+                            <p class="text-gray-300 text-sm mt-1">Career Pack: Free ID card and professional reference letters.</p>
+                        </div>
+
+                        <!-- Boarding -->
+                        <div class="p-4 rounded-xl bg-black/30 border border-white/10 hover:border-yellow-500/50 transition">
+                            <h4 class="text-yellow-400 font-bold text-lg">🏠 Boarding</h4>
+                            <p class="text-gray-300 text-sm mt-1">FREE Accommodation: FREE food & stay for students outside Harare.</p>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                        <a href="https://wa.me/263789812001?text=Hie!!,%20I%20want%20to%20Enroll.%20" target="_blank" class="flex-1">
+                            <button class="w-full px-6 py-3 bg-red-600 font-bold rounded-lg hover:bg-red-700 transition uppercase text-sm">
+                                📝 ENROLL NOW
+                            </button>
+                        </a>
+                        <a href="courses.html" class="flex-1">
+                            <button class="w-full px-6 py-3 bg-blue-600 font-bold rounded-lg hover:bg-blue-700 transition uppercase text-sm">
+                                📚 VIEW COURSES
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Glassmorphic Footer Section with Dynamic Feedback Input -->
+        <footer class="bg-white/10 backdrop-blur-md text-white pt-12 pb-6 shadow-inner mt-12 border-t border-white/20">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-12">
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-bold border-b-2 border-yellow-500 pb-2 inline-block">Gladlight & Delmore Earthmoving Machines Training School</h3>
+                        <p class="text-sm text-gray-200 leading-relaxed">
+                            Zimbabwe's leading earthmoving and heavy machinery training center. Building skills for a better future.
+                        </p>
+                        <div class="flex flex-col space-y-2 text-sm">
+                            <a href="index.html" class="hover:text-yellow-400 transition">Home</a>
+                            <a href="courses.html" class="hover:text-yellow-400 transition">Courses</a>
+                            <a href="about.html" class="hover:text-yellow-400 transition">About Us</a>
+                            <a href="contact.html" class="hover:text-yellow-400 transition">Contact Us</a>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:col-span-2">
+                        <div class="space-y-4">
+                            <h3 class="text-xl font-bold border-b-2 border-yellow-500 pb-2">Stay Updated</h3>
+                            <div class="space-y-3">
+                                <input type="email" id="subEmail" placeholder="Enter your email" 
+                                    class="w-full p-3 rounded-lg bg-black/40 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-500" />
+                                <button onclick="handleSubscribe()" class="w-full p-3 bg-yellow-500 text-blue-900 font-extrabold rounded-lg hover:bg-yellow-400 transition shadow-lg">
+                                    <span id="subBtnText">SUBSCRIBE NOW</span>
+                                </button>
+                                <p id="subResponse" class="text-xs text-center hidden"></p>
+                            </div>
+                        </div>
+
+                        <!-- Simplified Secure Feedback Form -->
+                        <div class="space-y-4">
+                            <h3 class="text-xl font-bold border-b-2 border-yellow-500 pb-2">Feedback</h3>
+                            <div class="space-y-3">
+                                <textarea id="feedbackText" rows="4" placeholder="Type your secure message or suggestion here..." 
+                                    class="w-full p-3 rounded-lg bg-black/40 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-500 resize-none"></textarea>
+                                
+                                <button onclick="handleFeedback()" class="w-full p-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition shadow-lg">
+                                    <span id="btnText">Submit Feedback</span>
+                                </button>
+                                <p id="responseMsg" class="text-xs text-center hidden"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-white/10 my-8"></div>
+
+                <div class="flex flex-col md:flex-row justify-between items-center text-sm text-gray-300 space-y-4 md:space-y-0">
+                    <p>&copy; <span id="displayYear"></span> Gladlight & Delmore (Private) Limited. Secure Portal Access.</p>
+                    <div class="flex space-x-6">
+                        <a href="https://www.facebook.com/profile.php?id=100066786457946" class="hover:text-white transition">Facebook</a>
+                        <a href="https://wa.me/263789812001" class="hover:text-white transition">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT & FIREBASE CONFIGURATION -->
+    <!-- ========================================== -->
+    <script>
+        // ============================================================
+        // FIREBASE CONFIGURATION - YOUR VALUES
+        // ============================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyBCKrunWjSha-mu9iIk7MGLhw55i0zTpzM",
+            authDomain: "gladlight-delmore-training.firebaseapp.com",
+            projectId: "gladlight-delmore-training",
+            storageBucket: "gladlight-delmore-training.firebasestorage.app",
+            messagingSenderId: "249359498316",
+            appId: "1:249359498316:web:cf92ebd1159e037f9c88e9"
+        };
+        
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // ============================================================
+        // DOM ELEMENTS
+        // ============================================================
+        const authScreen = document.getElementById('auth-screen');
+        const mainSite = document.getElementById('main-site');
+        const authEmail = document.getElementById('authEmail');
+        const authPassword = document.getElementById('authPassword');
+        const authError = document.getElementById('authError');
+        const passwordSection = document.getElementById('password-section');
+        const showPasswordBtn = document.getElementById('showPasswordBtn');
+
+        // ============================================================
+        // TOGGLE PASSWORD SECTION
+        // ============================================================
+        function togglePasswordSection() {
+            passwordSection.style.display = 'block';
+            showPasswordBtn.style.display = 'none';
+            authPassword.focus();
+        }
+
+        function hidePasswordSection() {
+            passwordSection.style.display = 'none';
+            showPasswordBtn.style.display = 'block';
+            authPassword.value = '';
+            authError.classList.add('hidden');
+        }
+
+        // ============================================================
+        // AUTH STATE OBSERVER
+        // ============================================================
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                authScreen.classList.add('hidden');
+                mainSite.classList.remove('hidden');
+                console.log('✅ Logged in as:', user.email);
+                console.log('✅ Provider:', user.providerData[0]?.providerId || 'email');
+            } else {
+                authScreen.classList.remove('hidden');
+                mainSite.classList.add('hidden');
+                hidePasswordSection();
+            }
+        });
+
+        // ============================================================
+        // HANDLE MAGIC LINK REDIRECT
+        // ============================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            if (auth.isSignInWithEmailLink(window.location.href)) {
+                let email = window.localStorage.getItem('emailForSignIn');
+                if (!email) {
+                    email = window.prompt('Please enter your email to complete sign in:');
+                }
+                
+                auth.signInWithEmailLink(email, window.location.href)
+                    .then((result) => {
+                        window.localStorage.removeItem('emailForSignIn');
+                        showAuthMessage("✅ Signed in successfully with Magic Link!", "text-green-400");
+                    })
+                    .catch((error) => { 
+                        showAuthMessage("❌ " + error.message, "text-red-400"); 
+                    });
+            }
+        });
+
+        // ============================================================
+        // AUTH FUNCTIONS
+        // ============================================================
+        function showAuthMessage(msg, colorClass) {
+            authError.innerText = msg;
+            authError.className = `text-xs font-bold text-center mt-2 ${colorClass}`;
+            authError.classList.remove('hidden');
+            setTimeout(() => {
+                authError.classList.add('hidden');
+            }, 8000);
+        }
+
+        // ============================================================
+        // OPTION 1: GOOGLE SIGN-IN
+        // ============================================================
+        function handleGoogleSignIn() {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            provider.setCustomParameters({
+                prompt: 'select_account'
+            });
+            
+            auth.signInWithPopup(provider)
+                .then((result) => {
+                    console.log('✅ Google sign-in successful:', result.user.email);
+                })
+                .catch((error) => {
+                    let msg = error.message;
+                    if (error.code === 'auth/popup-closed-by-user') {
+                        msg = 'Sign-in popup was closed. Please try again.';
+                    } else if (error.code === 'auth/popup-blocked') {
+                        msg = 'Pop-up was blocked. Please allow pop-ups for this site.';
+                    } else if (error.code === 'auth/unauthorized-domain') {
+                        msg = 'Domain not authorized. Please contact support.';
+                    }
+                    showAuthMessage("❌ " + msg, "text-red-400");
+                });
+        }
+
+        // ============================================================
+        // OPTION 2: EMAIL ONLY - MAGIC LINK
+        // ============================================================
+        function handlePasswordlessSignIn() {
+            const email = authEmail.value.trim();
+            if(!email) {
+                showAuthMessage("Please enter your email address.", "text-red-400");
+                return;
+            }
+
+            const actionCodeSettings = {
+                url: window.location.href,
+                handleCodeInApp: true
+            };
+
+            auth.sendSignInLinkToEmail(email, actionCodeSettings)
+                .then(() => {
+                    window.localStorage.setItem('emailForSignIn', email);
+                    showAuthMessage("📧 Magic Link sent to " + email + "! Check your inbox.", "text-yellow-400");
+                })
+                .catch((error) => { 
+                    let msg = error.message;
+                    if (error.code === 'auth/invalid-email') {
+                        msg = "Please enter a valid email address.";
+                    }
+                    showAuthMessage("❌ " + msg, "text-red-400"); 
+                });
+        }
+
+        // ============================================================
+        // OPTION 3: EMAIL + PASSWORD SIGN IN
+        // ============================================================
+        function handleSignIn() {
+            const email = authEmail.value.trim();
+            const password = authPassword.value;
+
+            if(!email) {
+                showAuthMessage("Please enter your email address.", "text-red-400");
+                return;
+            }
+
+            if(!password) {
+                showAuthMessage("Please enter your password.", "text-red-400");
+                return;
+            }
+
+            auth.signInWithEmailAndPassword(email, password)
+                .catch((error) => { 
+                    let msg = error.message;
+                    if (error.code === 'auth/user-not-found') {
+                        msg = "No account found. Create one below or use other sign-in options.";
+                    } else if (error.code === 'auth/wrong-password') {
+                        msg = "Incorrect password. Try again or use other sign-in options.";
+                    } else if (error.code === 'auth/too-many-requests') {
+                        msg = "Too many failed attempts. Try again later or use Google sign-in.";
+                    }
+                    showAuthMessage("❌ " + msg, "text-red-400"); 
+                });
+        }
+
+        // ============================================================
+        // CREATE NEW ACCOUNT
+        // ============================================================
+        function handleSignUp() {
+            const email = authEmail.value.trim();
+            const password = authPassword.value;
+
+            if(!email) {
+                showAuthMessage("Please enter your email address.", "text-red-400");
+                return;
+            }
+
+            if(!password || password.length < 6) {
+                showAuthMessage("Password must be at least 6 characters.", "text-red-400");
+                return;
+            }
+
+            auth.createUserWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    userCredential.user.sendEmailVerification()
+                        .then(() => {
+                            showAuthMessage("✅ Account created! Check your email to verify.", "text-green-400");
+                        })
+                        .catch(() => {
+                            showAuthMessage("✅ Account created! Please verify your email later.", "text-green-400");
+                        });
+                })
+                .catch((error) => { 
+                    let msg = error.message;
+                    if (error.code === 'auth/email-already-in-use') {
+                        msg = "Email already registered. Try signing in or use Google sign-in.";
+                    }
+                    showAuthMessage("❌ " + msg, "text-red-400"); 
+                });
+        }
+
+        // ============================================================
+        // FORGOT PASSWORD
+        // ============================================================
+        function handleForgotPassword() {
+            const email = authEmail.value.trim();
+            if(!email) {
+                showAuthMessage("Enter your email to reset password.", "text-yellow-400");
+                return;
+            }
+
+            auth.sendPasswordResetEmail(email)
+                .then(() => {
+                    showAuthMessage("📧 Password reset link sent to " + email, "text-green-400");
+                })
+                .catch((error) => {
+                    showAuthMessage("❌ " + error.message, "text-red-400");
+                });
+        }
+
+        // ============================================================
+        // SIGN OUT
+        // ============================================================
+        function handleSignOut() {
+            auth.signOut();
+        }
+
+        // ============================================================
+        // FEEDBACK FUNCTION - SAVES TO FIRESTORE
+        // ============================================================
+        async function handleFeedback() {
+            const msg = document.getElementById('feedbackText');
+            const responseMsg = document.getElementById('responseMsg');
+            const btnText = document.getElementById('btnText');
+            const currentUser = auth.currentUser;
+
+            if (!currentUser) {
+                alert("Please sign in to send feedback.");
+                return;
+            }
+            
+            if (!msg.value.trim()) {
+                alert("Please type a message.");
+                return;
+            }
+
+            btnText.innerText = "Sending...";
+            responseMsg.classList.add('hidden');
+
+            try {
+                await db.collection('feedback').add({
+                    userId: currentUser.uid,
+                    email: currentUser.email,
+                    displayName: currentUser.displayName || 'Anonymous',
+                    provider: currentUser.providerData[0]?.providerId || 'email',
+                    message: msg.value.trim(),
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                responseMsg.innerText = "✅ Feedback sent! Thank you.";
+                responseMsg.className = "text-xs text-center text-green-400 block mt-2";
+                msg.value = "";
+            } catch (error) {
+                console.error('Feedback error:', error);
+                responseMsg.innerText = "❌ Error sending. Please try again.";
+                responseMsg.className = "text-xs text-center text-red-400 block mt-2";
+            }
+
+            btnText.innerText = "Submit Feedback";
+        }
+
+        // ============================================================
+        // SUBSCRIBE FUNCTION - SAVES TO FIRESTORE
+        // ============================================================
+        async function handleSubscribe() {
+            const email = document.getElementById('subEmail');
+            const subResponse = document.getElementById('subResponse');
+            const subBtnText = document.getElementById('subBtnText');
+
+            const emailValue = email.value.trim();
+            if (!emailValue || !emailValue.includes('@')) {
+                alert("Enter a valid email");
+                return;
+            }
+
+            subBtnText.innerText = "Joining...";
+            subResponse.classList.add('hidden');
+
+            try {
+                const existing = await db.collection('subscribers')
+                    .where('email', '==', emailValue)
+                    .get();
+
+                if (!existing.empty) {
+                    subResponse.innerText = "⚠️ Already subscribed!";
+                    subResponse.className = "text-xs text-center text-yellow-400 block mt-2";
+                    subBtnText.innerText = "SUBSCRIBE NOW";
+                    return;
+                }
+
+                await db.collection('subscribers').add({
+                    email: emailValue,
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                subResponse.innerText = "✅ Subscribed successfully!";
+                subResponse.className = "text-xs text-center text-green-400 block mt-2";
+                email.value = "";
+            } catch (error) {
+                console.error('Subscribe error:', error);
+                subResponse.innerText = "❌ Error. Please try again.";
+                subResponse.className = "text-xs text-center text-red-400 block mt-2";
+            }
+
+            subBtnText.innerText = "SUBSCRIBE NOW";
+        }
+
+        // ============================================================
+        // MOBILE MENU TOGGLE
+        // ============================================================
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // ============================================================
+        // DISPLAY CURRENT YEAR
+        // ============================================================
+        document.getElementById('displayYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
